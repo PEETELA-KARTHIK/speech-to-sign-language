@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+  <div class="left-section">
+    <h2 align="center">Enter Text or Use Mic</h2>
+    <br>
+    <form action="" method="post" align="left">
+      {% csrf_token %}
+      <div class="input-group">
+        <input type="text" name="sen" class="mytext" id="speechToText" placeholder="Enter text here...">
+        <button type="button" name="button" class="mic" onclick="record()">
+          <img src="{% static 'mic.png' %}" height="32px" width="38px" />
+        </button>
+      </div>
+      <br>
+      <input type="submit" name="submit" class="submit">
+    </form>
+    <br>
+    <table cellspacing="20px">
+      <tr>
+        <td class="td">The text that you entered is:</td>
+        <td class="td">{{ text }}</td>
+      </tr>
+      <tr>
+        <td class="td">Key words in sentence:</td>
+        <td class="td">
+          <div class="keyword-box">
+            <ul class="td" id="list">
+              {% for word in words %}
+              <li id="word-{{ forloop.counter }}">{{ word }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="right-section">
+    <h2 align="center">Sign Language Animation</h2>
+    <div style="text-align:center">
+      <button class="submit" onclick="playPause()">Play/Pause</button>
+      <video id="videoPlayer" width="600" height="350" preload="auto" autoplay>
+        <source src="" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+    </div>
+  </div>
+</div>
+
+<style>
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 20px;
+  }
+  .left-section, .right-section {
+    width: 48%;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  }
+  .input-group {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .mytext {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+  }
+  .mic {
+    background: #007bff;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+  }
+  .mic img {
+    display: block;
+  }
+  .submit {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .submit:hover {
+    background: #218838;
+  }
+  .keyword-box {
+    max-height: 150px;
+    overflow-y: scroll;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background: white;
+    border-radius: 5px;
+  }
+</style>
+
+<script>
+  function record() {
+    var recognition = new webkitSpeechRecognition();
+    recognition.lang = 'en-IN';
+
+    recognition.onresult = function(event) {
+      console.log(event)
+      document.getElementById('speechToText').value = event.results[0][0].transcript;
+    }
+    recognition.start();
+  }
+
+  function play() {
+    var videoSource = [];
+    var videos = document.getElementById("list").getElementsByTagName("li");
+    for (var j = 0; j < videos.length; j++) {
+      videoSource[j] = "/static/" + videos[j].innerHTML + ".mp4";
+    }
+
+    var i = 0;
+    var videoCount = videoSource.length;
+
+    function videoPlay(videoNum) {
+      document.getElementById("list").getElementsByTagName("li")[videoNum].style.color = "#09edc7";
+      document.getElementById("list").getElementsByTagName("li")[videoNum].style.fontSize = "xx-large";
+      document.getElementById("videoPlayer").setAttribute("src", videoSource[videoNum]);
+      document.getElementById("videoPlayer").load();
+      document.getElementById("videoPlayer").play();
+    }
+
+    document.getElementById('videoPlayer').addEventListener('ended', myHandler, false);
+    videoPlay(0);
+
+    function myHandler() {
+      document.getElementById("list").getElementsByTagName("li")[i].style.color = "#feda6a";
+      document.getElementById("list").getElementsByTagName("li")[i].style.fontSize = "20px";
+      i++;
+      if (i == videoCount) {
+        document.getElementById("videoPlayer").pause();
+      } else {
+        videoPlay(i);
+      }
+    }
+  }
+
+  function playPause() {
+    if (document.getElementById("videoPlayer").paused) {
+      play();
+    } else {
+      document.getElementById("videoPlayer").pause();
+    }
+  }
+</script>
+{% endblock %}

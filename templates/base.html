@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio To Sign Language Tool</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #F2F5F9;
+      color: #333;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    .header {
+      background: #E3E7ED;
+      color: #333;
+      padding: 20px;
+      border-bottom: 4px solid #AAC4FF;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    #nav {
+      display: flex;
+      justify-content: center;
+      background: #D1E3FF;
+      padding: 15px 0;
+      list-style: none;
+      border-radius: 10px;
+      width: 90%;
+      margin: 20px auto;
+    }
+
+    #nav li {
+      margin: 0 15px;
+    }
+
+    #nav a {
+      text-decoration: none;
+      color: #333;
+      font-size: 18px;
+      font-weight: 600;
+      padding: 10px 20px;
+      transition: all 0.3s ease-in-out;
+      border-radius: 5px;
+    }
+
+    #nav a:hover {
+      background: #AAC4FF;
+      color: #fff;
+    }
+
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+      width: 90%;
+      margin: auto;
+    }
+
+    .form-style, .output-section {
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      background: #FFFFFF;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .form-style input, .form-style textarea, .form-style select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 2px solid #AAC4FF;
+      border-radius: 8px;
+      background: #F8FAFF;
+      color: #333;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .form-style button {
+      width: 100%;
+      padding: 12px;
+      background: #AAC4FF;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .form-style button:hover {
+      background: #809BFF;
+    }
+
+    .home-content, .convertor-content {
+      max-width: 800px;
+      padding: 20px;
+      background: #FFFFFF;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      text-align: left;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Audio To Sign Language Tool</h1>
+  </div>
+
+  <ul id="nav">
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'animation' %}">Convertor</a></li>
+    {% if not user.is_authenticated %}
+      <li><a href="{% url 'signup' %}">Sign Up</a></li>
+    {% endif %}
+    {% if user.is_authenticated %}
+      <li><a href="{% url 'logout' %}">Log-Out</a></li>
+    {% else %}
+      <li><a href="{% url 'login' %}">Log-in</a></li>
+    {% endif %}
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+    <li><a href="{% url 'about' %}">About</a></li>
+  </ul>
+
+  <div class="wrapper">
+    {% block content %}
+      <div class="home-content">
+        <h2>Welcome to the Audio to Sign Language Tool</h2>
+        <p>This tool helps bridge communication barriers by converting audio input into sign language animations.</p>
+      </div>
+
+      <div class="convertor-content">
+        <h2>Convert Audio to Sign Language</h2>
+        <p>Upload your audio file or speak directly, and let our tool translate it into sign language animations.</p>
+        <form class="form-style">
+          <input type="file" accept="audio/*">
+          <button type="submit">Convert</button>
+        </form>
+      </div>
+    {% endblock %}
+  </div>
+</body>
+</html>

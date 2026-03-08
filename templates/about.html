@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="about-container">
+        <h2 class="version">VERSION 1.0.0</h2>
+        <hr class="divider">
+        
+        <div class="about-box">
+            <h2 class="about-title">Who We Are</h2>
+            <p class="about-text">We are just a bunch of enthusiastic people who want to help society.</p>
+        </div>
+        
+        <hr class="divider">
+        
+        <div class="team-box">
+            <h2 class="team-title">Our Creator Team</h2>
+            <ul class="team-list">
+                <li>Dhiraj Monthri</li>
+                <li>Anish Grandhe</li>
+                <li>Venkat Reddy Gotika</li>
+                <li>Karthik Peetela</li>
+            </ul>
+        </div>
+        
+        <hr class="divider">
+        <p class="thank-you">Thank you for visiting our website!</p>
+    </div>
+{% endblock %}
+
+<style>
+    .about-container {
+        max-width: 800px;
+        margin: auto;
+        text-align: center;
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+        padding: 20px;
+    }
+
+    .version {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .divider {
+        border: 1px solid #AAC4FF;
+        margin: 20px auto;
+        width: 50%;
+    }
+
+    .about-box, .team-box {
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-title, .team-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #555;
+    }
+
+    .about-text {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .team-list {
+        list-style: none;
+        padding: 0;
+        font-size: 18px;
+    }
+
+    .team-list li {
+        margin: 5px 0;
+        font-weight: 500;
+    }
+
+    .thank-you {
+        font-size: 18px;
+        font-weight: bold;
+        color: #444;
+    }
+</style>

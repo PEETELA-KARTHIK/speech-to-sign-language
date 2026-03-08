@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<div class="login-container">
+    <div class="login-box">
+        <h1 class="login-title">Welcome Back</h1>
+        <p class="login-subtitle">Log in to continue</p>
+        <form class="login-form" action="." method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                {{ form.as_p }}
+            </div>
+            {% if request.GET.next %}
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+            {% endif %}
+            <button class="login-button" type="submit">Log in</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: radial-gradient(circle, #0f0f0f, #1a1a2e);
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .login-box {
+        background: linear-gradient(145deg, #141e30, #243b55);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), 0 0 15px #00f7ff;
+        text-align: center;
+        width: 380px;
+        color: #fff;
+        position: relative;
+    }
+
+    .login-title {
+        font-size: 26px;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #00f7ff;
+        text-shadow: 0 0 10px #00f7ff;
+    }
+
+    .login-subtitle {
+        font-size: 14px;
+        margin-bottom: 20px;
+        color: #ccc;
+    }
+
+    .form-group p {
+        text-align: left;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .login-form input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 5px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #00f7ff;
+        text-align: center;
+        box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.3), inset -2px -2px 5px rgba(255, 255, 255, 0.1);
+    }
+
+    .login-button {
+        width: 100%;
+        padding: 12px;
+        background: #00f7ff;
+        color: #000;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 4px 10px rgba(0, 247, 255, 0.3), 0 0 15px #00f7ff;
+    }
+
+    .login-button:hover {
+        background: #008cff;
+        box-shadow: 0 0 15px #008cff;
+    }
+
+    .login-box::before {
+        content: '';
+        position: absolute;
+        top: -8px;
+        left: -8px;
+        right: -8px;
+        bottom: -8px;
+        background: linear-gradient(45deg, #00f7ff, #008cff, #00f7ff);
+        z-index: -1;
+        border-radius: 20px;
+        filter: blur(15px);
+    }
+</style>

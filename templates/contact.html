@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="contact-container">
+        <h2 class="version">VERSION 1.0.0</h2>
+        <hr class="divider">
+        
+        <div class="contact-box">
+            <h2 class="contact-title">CONTACT US</h2>
+            <p class="contact-text">For any queries regarding this website, contact us through the following channels:</p>
+            
+            <div class="contact-info">
+                <p><strong>Email:</strong> <a href="mailto:modshack@gmail.com">modshack@gmail.com</a></p>
+                <p><strong>Twitter:</strong> <a href="https://twitter.com/vi.mods" target="_blank">@vi.mods</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+9603907764">9603907764</a></p>
+            </div>
+        </div>
+        
+        <hr class="divider">
+        <p class="thank-you">Thank you for visiting our website!</p>
+    </div>
+{% endblock %}
+
+<style>
+    .contact-container {
+        max-width: 800px;
+        margin: auto;
+        text-align: center;
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+        padding: 20px;
+    }
+
+    .version {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .divider {
+        border: 1px solid #AAC4FF;
+        margin: 20px auto;
+        width: 50%;
+    }
+
+    .contact-box {
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #555;
+    }
+
+    .contact-text {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .contact-info p {
+        font-size: 18px;
+        margin: 5px 0;
+    }
+
+    .contact-info a {
+        text-decoration: none;
+        color: #007BFF;
+        font-weight: 500;
+    }
+
+    .contact-info a:hover {
+        text-decoration: underline;
+    }
+
+    .thank-you {
+        font-size: 18px;
+        font-weight: bold;
+        color: #444;
+    }
+</style>
